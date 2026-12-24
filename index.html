@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorsa & Samuel — Our Little Forever</title>
+<style>
+:root {
+  --bg:#fff8f1; --pink:#e9a6ad; --red:#a83d50;
+  --green:#466653; --cream:#fffdf9; --gold:#d8b878;
+  --ink:#493b3b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,serif;overflow-x:hidden;
+}
+header{
+  min-height:90vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:35px 20px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#fff1e9,#f8dce0,#e8eee4);
+}
+header h1{font-size:clamp(42px,9vw,85px);margin:15px 0;color:var(--red)}
+header p{font-size:19px;max-width:570px;line-height:1.8}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:12px}
+button{
+  border:0;border-radius:30px;padding:12px 20px;
+  background:var(--red);color:white;cursor:pointer;
+  font-family:inherit;font-size:15px;transition:.2s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary{background:var(--green)}
+button.light{background:#f4e3df;color:var(--red)}
+nav{
+  position:sticky;top:0;z-index:10;background:#fffdf4ed;
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  padding:12px;border-bottom:1px solid #eadbd2;
+}
+nav a{color:var(--green);text-decoration:none;padding:7px 10px;font-size:13px}
+section{padding:65px 20px;max-width:1050px;margin:auto}
+h2{text-align:center;color:var(--red);font-size:34px;margin-top:0}
+.intro{text-align:center;line-height:1.9;max-width:650px;margin:0 auto 30px}
+.card{
+  background:var(--cream);padding:24px;border-radius:20px;
+  box-shadow:0 8px 28px #634c3b12;border:1px solid #f0e2d9;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.center{text-align:center}
+.big{font-size:48px}
+.small{font-size:13px;opacity:.7}
+input,textarea,select{
+  width:100%;padding:12px;border:1px solid #e6d5ca;
+  border-radius:12px;background:white;font:inherit;color:var(--ink);
+  margin:7px 0 12px;
+}
+label{font-size:14px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20}
+.snowflake{position:absolute;top:-20px;color:white;animation:fall linear infinite;text-shadow:0 0 5px #b8a7a7}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.heart{position:fixed;pointer-events:none;z-index:30;animation:float 2s ease-out forwards}
+@keyframes float{to{transform:translateY(-180px) scale(1.8);opacity:0}}
+.gift{font-size:55px;cursor:pointer;display:inline-block;transition:.3s}
+.gift:hover{transform:scale(1.15) rotate(-5deg)}
+#board{display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center;margin:20px auto}
+.cell{
+  width:90px;height:90px;background:#f8e9e5;color:var(--red);
+  border-radius:15px;font-size:35px;display:grid;place-items:center;
+  cursor:pointer;border:1px solid #edcfca;
+}
+#room{
+  position:relative;height:330px;max-width:650px;margin:18px auto;
+  border:9px solid #d5b9a2;border-bottom:18px solid #b98d73;
+  border-radius:12px;background:#f7e9d8;overflow:hidden;
+  background-image:linear-gradient(90deg,#ffffff22 1px,transparent 1px);
+  background-size:35px 35px;
+}
+.furniture{
+  position:absolute;font-size:40px;cursor:grab;user-select:none;
+  touch-action:none;
+}
+.furniture:active{cursor:grabbing}
+.item-buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.song-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+footer{text-align:center;padding:35px;background:#466653;color:white;line-height:2}
+@media(max-width:500px){
+  nav{gap:2px}nav a{font-size:11px;padding:6px}
+  #board{grid-template-columns:repeat(3,75px)}
+  .cell{width:75px;height:75px}
+}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+
+<header>
+  <div class="eyebrow">A little Christmas surprise</div>
+  <div style="font-size:55px">🎄 ✨ ❄️</div>
+  <h1>Dorsa & Samuel</h1>
+  <p>A little world made of memories, dreams, silly games, and all the love in between.</p>
+  <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">Open our little world ↓</button>
+  <p class="small">Made with love · Christmas 2026</p>
+</header>
+
+<nav>
+  <a href="#letter">Our Letter</a>
+  <a href="#moments">Little Moments</a>
+  <a href="#games">Games</a>
+  <a href="#music">Music</a>
+  <a href="#travel">Travel</a>
+  <a href="#home">Our Home</a>
+  <a href="#pet">Our Pet</a>
+  <a href="#dreams">Our Future</a>
+</nav>
+
+<section id="letter">
+  <h2>A Letter For You 🤍</h2>
+  <div class="card center">
+    <div class="big">💌</div>
+    <p style="font-size:21px;line-height:1.9">
+      No matter what happens between us, never forget how much we love each other.
+    </p>
+    <p>Every little moment matters. Every laugh, every memory, every dream.</p>
+    <p>And if you ever need a reminder, come back to this little place.</p>
+    <p style="color:var(--red);font-size:20px">With love, Dorsa 🤍</p>
+  </div>
+</section>
+
+<section id="moments">
+  <h2>Little Moments, Big Love</h2>
+  <p class="intro">Some feelings deserve their own little celebration.</p>
+  <div class="grid">
+    <div class="card center">
+      <div class="big">💋</div><h3>A Little Kiss</h3>
+      <p>Sending you a thousand imaginary kisses.</p>
+      <button onclick="hearts('💋')">Send a kiss</button>
+    </div>
+    <div class="card center">
+      <div class="big">🫂</div><h3>A Warm Hug</h3>
+      <p>A little reminder that you are loved.</p>
+      <button class="secondary" onclick="hearts('🤍')">Send a hug</button>
+    </div>
+    <div class="card center">
+      <div class="big">⭐</div><h3>Make a Wish</h3>
+      <p>Think of something beautiful for our future.</p>
+      <button class="light" onclick="wish()">Make a wish</button>
+      <p id="wishText"></p>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <h2>Just The Two Of Us</h2>
+  <p class="intro">A tiny game break. Take turns and get three in a row!</p>
+  <div class="card center">
+    <h3>Tic-Tac-Toe</h3>
+    <p id="turn">Player X's turn</p>
+    <div id="board"></div>
+    <p id="gameStatus"></p>
+    <button onclick="resetGame()">Play again</button>
+  </div>
+</section>
+
+<section id="music">
+  <h2>Our Little Playlist 🎵</h2>
+  <p class="intro">Add the songs that remind you of each other.</p>
+  <div class="card">
+    <label>Song title</label>
+    <input id="songTitle" placeholder="Enter a song title">
+    <label>Artist</label>
+    <input id="songArtist" placeholder="Enter the artist">
+    <button onclick="addSong()">Add to our playlist</button>
+    <div id="songs" style="margin-top:20px"></div>
+    <p class="small">Add your favorite songs and use your music app to play them.</p>
+  </div>
+</section>
+
+<section id="travel">
+  <h2>Places We Dream Of Visiting ✈️</h2>
+  <p class="intro">One day, maybe we'll collect memories in all these places.</p>
+  <div class="grid">
+    <div class="card center"><div class="big">🇫🇷</div><h3>Paris</h3><p>Little cafés and beautiful streets.</p></div>
+    <div class="card center"><div class="big">🇮🇹</div><h3>Italy</h3><p>Warm evenings and lovely views.</p></div>
+    <div class="card center"><div class="big">🇯🇵</div><h3>Japan</h3><p>Dreamy streets and cherry blossoms.</p></div>
+    <div class="card center"><div class="big">🇨🇭</div><h3>Switzerland</h3><p>Snowy mountains and cozy cabins.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Add another dream destination</h3>
+    <input id="place" placeholder="Where should we go?">
+    <button onclick="addPlace()">Add destination</button>
+    <ul id="places"></ul>
+  </div>
+</section>
+
+<section id="home">
+  <h2>Let's Design Our Little Home 🏡</h2>
+  <p class="intro">Add furniture, move it around, and create a cozy little room together. Drag the items to move them!</p>
+  <div class="card">
+    <div id="room"></div>
+    <div class="item-buttons">
+      <button onclick="addFurniture('🛋️')">Sofa</button>
+      <button onclick="addFurniture('🛏️')">Bed</button>
+      <button onclick="addFurniture('🪴')">Plant</button>
+      <button onclick="addFurniture('🪑')">Chair</button>
+      <button onclick="addFurniture('🪟')">Window</button>
+      <button onclick="addFurniture('🕯️')">Candle</button>
+      <button onclick="addFurniture('🎄')">Christmas tree</button>
+      <button class="light" onclick="clearRoom()">Clear room</button>
+    </div>
+    <p class="small center">Tip: Drag furniture around to arrange your room.</p>
+  </div>
+</section>
+
+<section id="pet">
+  <h2>Our Future Little Pet 🐾</h2>
+  <p class="intro">If we had a little pet, who would join our family?</p>
+  <div class="grid">
+    <div class="card center"><div class="big">🐱</div><h3>Kitten</h3><button onclick="choosePet('Kitten 🐱')">Choose</button></div>
+    <div class="card center"><div class="big">🐶</div><h3>Puppy</h3><button onclick="choosePet('Puppy 🐶')">Choose</button></div>
+    <div class="card center"><div class="big">🐰</div><h3>Bunny</h3><button onclick="choosePet('Bunny 🐰')">Choose</button></div>
+    <div class="card center"><div class="big">🐹</div><h3>Hamster</h3><button onclick="choosePet('Hamster 🐹')">Choose</button></div>
+  </div>
+  <div class="card center" style="margin-top:18px">
+    <p id="petChoice">We haven't chosen our pet yet!</p>
+    <label>Our pet's name</label>
+    <input id="petName" placeholder="Give our little friend a name">
+    <button onclick="savePetName()">Save the name</button>
+    <p id="petResult"></p>
+  </div>
+</section>
+
+<section id="dreams">
+  <h2>Our Little Future ✨</h2>
+  <p class="intro">A collection of the little things that make a beautiful life.</p>
+  <div class="grid">
+    <div class="card center"><div class="big">🏡</div><h3>A Cozy Home</h3><p>A place full of warmth, laughter, and peaceful evenings.</p></div>
+    <div class="card center"><div class="big">🌍</div><h3>More Adventures</h3><p>New places, new stories, and unforgettable memories.</p></div>
+    <div class="card center"><div class="big">☕</div><h3>Slow Mornings</h3><p>Warm drinks, favorite music, and time to enjoy the day.</p></div>
+    <div class="card center"><div class="big">🎄</div><h3>Christmas Traditions</h3><p>Decorating, little gifts, and cozy winter nights.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Write a dream for our future</h3>
+    <textarea id="dream" rows="3" placeholder="One day, we will..."></textarea>
+    <button onclick="saveDream()">Save our dream</button>
+    <ul id="dreamList"></ul>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:35px">🎄 🤍 ✨</div>
+  <h2 style="color:white">Dorsa & Samuel</h2>
+  <p>Our little corner of the universe.</p>
+  <p>Whatever tomorrow brings, let's never forget the beautiful things.</p>
+  <small>Made with love · Christmas 2026</small>
+</footer>
+
+<script>
+// Snow animation
+const snow=document.getElementById('snow');
+for(let i=0;i<45;i++){
+  const s=document.createElement('span');
+  s.className='snowflake';s.textContent='❄';
+  s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(9+Math.random()*15)+'px';
+  s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';
+  snow.appendChild(s);
+}
+
+// Floating hearts
+function hearts(symbol){
+  for(let i=0;i<12;i++){
+    const h=document.createElement('span');
+    h.className='heart';h.textContent=symbol;
+    h.style.left=(20+Math.random()*60)+'%';
+    h.style.top=(45+Math.random()*30)+'%';
+    h.style.fontSize=(18+Math.random()*20)+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2100);
+  }
+}
+function wish(){
+  document.getElementById('wishText').textContent='✨ May our sweetest dreams find their way to us.';
+  hearts('⭐');
+}
+
+// Tic tac toe
+let cells=Array(9).fill('');
+let player='X',finished=false;
+const board=document.getElementById('board');
+function renderBoard(){
+  board.innerHTML='';
+  cells.forEach((v,i)=>{
+    const c=document.createElement('div');
+    c.className='cell';c.textContent=v;
+    c.onclick=()=>play(i);board.appendChild(c);
+  });
+  document.getElementById('turn').textContent=finished?'Game over':`Player ${player}'s turn`;
+}
+function play(i){
+  if(cells[i]||finished)return;
+  cells[i]=player;
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const win=wins.some(w=>w.every(n=>cells[n]===player));
+  if(win){
+    finished=true;
+    document.getElementById('gameStatus').textContent=`Player ${player} wins! 🎉`;
+  }else if(cells.every(Boolean)){
+    finished=true;document.getElementById('gameStatus').textContent="It's a tie! 🤍";
+  }else player=player==='X'?'O':'X';
+  renderBoard();
+}
+function resetGame(){
+  cells=Array(9).fill('');player='X';finished=false;
+  document.getElementById('gameStatus').textContent='';
+  renderBoard();
+}
+renderBoard();
+
+// Playlist
+function addSong(){
+  const title=document.getElementById('songTitle').value.trim();
+  const artist=document.getElementById('songArtist').value.trim();
+  if(!title)return alert('Please enter a song title.');
+  const row=document.createElement('div');row.className='song-row';
+  const info=document.createElement('span');
+  info.textContent='🎵 '+title+(artist?' — '+artist:'');
+  const del=document.createElement('button');del.className='light';
+  del.textContent='Remove';del.onclick=()=>row.remove();
+  row.append(info,del);document.getElementById('songs').appendChild(row);
+  document.getElementById('songTitle').value='';
+  document.getElementById('songArtist').value='';
+}
+
+// Travel destinations
+function addPlace(){
+  const value=document.getElementById('place').value.trim();
+  if(!value)return;
+  const li=document.createElement('li');li.textContent='✈️ '+value;
+  document.getElementById('places').appendChild(li);
+  document.getElementById('place').value='';
+}
+
+// Home designer: pointer drag works on touch and desktop
+function addFurniture(emoji){
+  const item=document.createElement('div');
+  item.className='furniture';item.textContent=emoji;
+  item.style.left=(15+Math.random()*65)+'%';
+  item.style.top=(15+Math.random()*60)+'%';
+  document.getElementById('room').appendChild(item);
+  let dragging=false,offsetX=0,offsetY=0;
+  item.addEventListener('pointerdown',e=>{
+    dragging=true;
+    const r=item.getBoundingClientRect();
+    offsetX=e.clientX-r.left;offsetY=e.clientY-r.top;
+    item.setPointerCapture(e.pointerId);
+  });
+  item.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const room=document.getElementById('room').getBoundingClientRect();
+    let x=e.clientX-room.left-offsetX;
+    let y=e.clientY-room.top-offsetY;
+    x=Math.max(0,Math.min(room.width-item.offsetWidth,x));
+    y=Math.max(0,Math.min(room.height-item.offsetHeight,y));
+    item.style.left=x+'px';item.style.top=y+'px';
+  });
+  item.addEventListener('pointerup',()=>dragging=false);
+  item.addEventListener('dblclick',()=>item.remove());
+}
+function clearRoom(){
+  document.getElementById('room').innerHTML='';
+}
+
+// Pet
+let chosenPet='';
+function choosePet(pet){
+  chosenPet=pet;
+  document.getElementById('petChoice').textContent='Our choice: '+pet;
+}
+function savePetName(){
+  const name=document.getElementById('petName').value.trim();
+  if(!chosenPet)return alert('Choose a pet first!');
+  if(!name)return alert('Give your pet a name first!');
+  document.getElementById('petResult').textContent=`Meet ${name}, our future ${chosenPet}! 🤍`;
+}
+
+// Dreams
+function saveDream(){
+  const value=document.getElementById('dream').value.trim();
+  if(!value)return;
+  const li=document.createElement('li');li.textContent='✨ '+value;
+  document.getElementById('dreamList').appendChild(li);
+  document.getElementById('dream').value='';
+}
+</script>
+</body>
+</html>
